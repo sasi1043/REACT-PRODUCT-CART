@@ -1,0 +1,26 @@
+import React, { createContext, useContext, useState } from 'react'
+
+const ThemeContext=createContext();
+
+export default function ThemeProvider({children}) {
+    
+    const[theme,setTheme]=useState("light");
+
+    //Function to change the theme
+
+    const toggleTheme=()=>{
+        setTheme((prev)=>(prev==="light"?"dark":"light"));
+
+    }
+
+  return (
+    <div>
+      <ThemeContext.Provider value={{theme,toggleTheme}}>
+        {children}
+      </ThemeContext.Provider>
+    </div>
+  )
+}
+export const useTheme=()=>{
+    return useContext(ThemeContext);
+}
